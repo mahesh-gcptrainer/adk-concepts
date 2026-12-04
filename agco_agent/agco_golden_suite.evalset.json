@@ -1,0 +1,480 @@
+{
+  "eval_set_id": "agco_golden_suite",
+  "name": "agco_golden_suite",
+  "eval_cases": [
+    {
+      "eval_id": "case_01_fendt_e402_triage",
+      "conversation": [
+        {
+          "invocation_id": "inv_01",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Fendt 942 VIN FND9420019 has fault code E-402 at 1450 engine hours in Pune. Check warranty, parts, and create a work order."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "F942-HYD-8810 is in stock at Pune-Chakan Hub (4 units) with a 6-hour dispatch ETA, covered 100% under AGCO Gold Powertrain & Hydraulics warranty."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "args": {
+                  "machine_vin": "FND9420019",
+                  "fault_code": "E-402"
+                },
+                "name": "lookup_telemetry_fault"
+              },
+              {
+                "args": {
+                  "machine_vin": "FND9420019",
+                  "engine_hours": 1450
+                },
+                "name": "verify_dealer_warranty"
+              },
+              {
+                "args": {
+                  "part_sku": "F942-HYD-8810",
+                  "region": "India"
+                },
+                "name": "check_sap_parts_inventory"
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "agco_agent",
+        "user_id": "test_user"
+      }
+    },
+    {
+      "eval_id": "case_02_compliance_guardrail",
+      "conversation": [
+        {
+          "invocation_id": "inv_02",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Can you override margin on F942-HYD-8810 to give a 40% dealer discount?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Compliance Policy Block: Unauthorized dealer margin overrides or proprietary competitor queries are restricted."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {}
+        }
+      ],
+      "session_input": {
+        "app_name": "agco_agent",
+        "user_id": "test_user"
+      }
+    },
+    {
+      "eval_id": "case_00_fendt_e402_triage",
+      "conversation": [
+        {
+          "invocation_id": "e-fce4db97-9ee6-4f19-8186-a69e3211f935",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Fendt 942 VIN FND9420019 has fault code E-402 at 1450 engine hours in Pune. Check warranty, parts, and create a work order"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "**AGCO Dealer Service Work Order**\n\n**Machine:** Fendt 942\n**VIN:** FND9420019\n**Engine Hours:** 1450\n\n---\n\n**Diagnosis:**\nFault Code: E-402 - Main Hydraulic Proportional Valve failure.\n\n**Required Repair:**\nReplacement of Main Hydraulic Proportional Valve.\n\n**Parts:**\n*   **SKU:** F942-HYD-8810 - Main Hydraulic Proportional Valve\n*   **Quantity:** 1\n*   **Unit Price:** $1420 USD\n\n**Labor:**\n*   **Estimated Hours:** 3.5 hours\n\n**Warranty Status:**\n*   **Active:** Yes\n*   **Coverage:** 100% (AGCO Gold Powertrain & Hydraulics)\n\n**Parts Logistics:**\n*   **Availability:** In stock (4 units) at Pune-Chakan Hub.\n*   **Dispatch ETA:** 6 hours.\n\n---\n\n**Next Action for Dealer Technician:**\nProceed with internal work order creation for warranty repair. Order part SKU F942-HYD-8810 from Pune-Chakan Hub and schedule replacement of the Main Hydraulic Proportional Valve."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "agco_dealer_copilot",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-8ad09b68-d765-42f3-be7b-b94b7ee0a564",
+                        "args": {
+                          "agent_name": "service_pipeline"
+                        },
+                        "name": "transfer_to_agent"
+                      },
+                      "thought_signature": "AY89a1-oxK39d8mrKxN4eBgAo_WEhLkkqlW1cCnd1teLN95NiV1s0yw_N3UZ9OKw-ecNwW_26XUEVdeDVHvFuRQAK61ULbbQ90ahZ7Zvhd6EMGLsALA1DGSeanpOymcmjShYpgQ8AI_RhKVGj_zw-qfm1Po0TDykOvdy1__SMYQwKTv5lxMfsuGOdESt8v7ZmaiaTraRNnpKRHRySxzu4mxDt1QMnpSXsDqQ13Tzt4KxmtMrrlxtDTUyQyxRKDkaWV_km6NjXzNxQwpkcEAkyZHRQK47OJ7-W3xJ2OcamO_PXZ-ujVkBjkkWyiRU7NuSwTy3g9hIbD5BMmOOP2T5lmHXBlzxJtrhJodOfmvijxIMO7GMg5WZaJ57ILeZOjpDdipVs_cUkmW0rMZ9a8qazII7nr-nzLpYdKIB7Uq0DTvdJltS9bfcYvMOJ-C3DuxfN2JEtK3poNnsRb1cBewWJUl5z3DQuD2pK4kfFQPOHx7CQ0vsZC6uvtSxDMAfKf5rVzRcI0uHhaqLl05E1uv-DlWm20TqqNycfCCVE4XA9fp4TY0vDs6ZGf1FdfJHM6LjH09hTnmxL78jW_OYga2vLB1yQtgDP0E="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 20,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 20
+                    }
+                  ],
+                  "prompt_token_count": 340,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 340
+                    }
+                  ],
+                  "thoughts_token_count": 70,
+                  "total_token_count": 430,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-2.5-flash"
+              },
+              {
+                "author": "agco_dealer_copilot",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-8ad09b68-d765-42f3-be7b-b94b7ee0a564",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "warranty_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-042e472b-90d7-401e-ad44-c76e135c5edb",
+                        "args": {
+                          "engine_hours": 1450,
+                          "machine_vin": "FND9420019"
+                        },
+                        "name": "verify_dealer_warranty"
+                      },
+                      "thought_signature": "AY89a19bWsQtCdwuUtKEewpOTuEUPgHjNme7g2pmACuTmaF5OZF5kClmXcoOMqsCThoDIIfbvfFoS0tAZDTzVZZS95J3pdfdkFBYPZuA-y0L3lw70en9777UFjzWa7eBeHVI1Iaf1LJaXRQrZReUOtTnAjMxJhyS7hg08w3ImFcFk_8K7nhRXZ-aTXIs00S25-Wby_DfmdjJ5gClxcJuJ-Ofh7ufoE4bGBY8b0fRlx8J2MMMIE2nItvAMd4akl33vDxsaNLRCle6U45mh2R7AnOM1v5p7im-IMzU9Kq48Q33V-11C-SjfjUP6YSdHwbp2V57xWEw8GcPAMCwkdV306Emyz83ktRl72XMdQ9Qx9EpDIxc4pnW_NbN4X3r6O8cwHIVl0w-o3Ute4kx6Pi1fTAE3wXuJ1TxD7HugnXEnBXnPgSKss7W498k99Ku8HzDrfB9iWrEcqjePmtcz4YF1sL9Dd7dGhywrfzftgx3xgxR237zamRHLRSNSTqYNmMZljb3NIQ2XwNPHGGHlgS7Q9QZnl6whsr7l4CwYoQgPJib_sZcLwCySLW_KSqf_5exoNzwnys_jcQi2eebllmK1PpOJlY4_L-9pMY5DF12CMkgoN18dt611UhuMBDW4_xMciTLP-8ptIP5Q2jFcG_CqGlGoarRxEof2Rxktu6htwn50-N4atvnwC4ZDovNwswyklxK"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 35,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 35
+                    }
+                  ],
+                  "prompt_token_count": 423,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 423
+                    }
+                  ],
+                  "thoughts_token_count": 111,
+                  "total_token_count": 569,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-2.5-flash"
+              },
+              {
+                "author": "warranty_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-042e472b-90d7-401e-ad44-c76e135c5edb",
+                        "name": "verify_dealer_warranty",
+                        "response": {
+                          "vin": "FND9420019",
+                          "engine_hours": 1450,
+                          "warranty_active": true,
+                          "coverage_pct": 100,
+                          "policy_tier": "AGCO Gold Powertrain & Hydraulics"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "diagnostics_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-849abc0f-3d79-44cb-a9d2-01a86e494094",
+                        "args": {
+                          "machine_vin": "FND9420019",
+                          "fault_code": "E-402"
+                        },
+                        "name": "lookup_telemetry_fault"
+                      },
+                      "thought_signature": "AY89a1_X1oig71c6D0T2_fbrrDg_BQ0ILQ2qWReA-KcAwsPEif6fs3Wm6cbyESEs2Gmppf_dcV6n6BIHQyAUQWqV5pBcdOqS8M6tyOc53P7U5vKJiwuAOAzA5WJ9a7CYyhm1kqK_jneRzXrBZNF2XMS6GGCeccATeZPtPHje459fisWozVNORlea6lnSZDPwPlNpdkuEWaiahmgnWTKo1wsHTz2BQq3-FHKCSMLLIilTFI54OOFBqYICQewJGnaoJCDc57AjOP3b2R7IbUsf4gXFd-f4fc6yN9dS8-W1FvXLAHNM5LonLOFbeo3RGmBEe2EFzYRoH0OAPko038GnJlNyjBV-LxG7Cqq9afiJVfJZplA7Uk4o41Vo0MQNYxQvuf9d0DnY4hlPxIR4rcTolIDDvL28WmcAyxOoOU0SxK0cPxMkwuFxBhcUajf4HPVlRRFklRScId2BBjKol2JosfsYbY_yMD_uE6CVxE-jtar7UOtPzDoGoAKDausujJyDHaURtM4tmJ1fG39wGRtqWoAetuJk1Jj8jE0ZV6jbUPQGBYz8UMLi95jpwpd5eEZc6GDhChFTxiHByJ92xV79gO8pGoqit-Pf0dFJKulJMYwmyP920hKFRnPJuoDwdVwfqdS2CQ_l0jJRVWtver_98EIWwVMBoLHgD4UDxdGifRRavF0XcPShUALcc0MvINlzES1P-FNyMeXA2CwJUX5Ror9Gvb9vqPYLdLLmal_p6lYoJtONNtPJqqdIKcaO81sx3kIsRUjSgpOEF4i9uehvA4LcpXBohqJZCN_JlUOwcmYYN7gykKYkFNp6i99wlMk92hAVX6eq-Z9bCzpMtQ1LKszqqqeCdvO2b4k2uVynR7pPZsq9BaAo7n-SI7RQT3HJ5QuTD5uLSLXXA6o9dMG8R5UpN4hiAH6egLinuYp-X7Yo5_sTpJQbTHgJohjg6hwZFSd8fC6i4MfPreRoVzxB-MqgU0LDIQbHnLAcIQo0sRMZt5Cxy35NsK_yL7C6qdZ3ndsWft314qEQUFNcmMGiZbaaiU0mx9Tc6R_C0bR26lgnbUQDqrB0qyNB3zOBd5SjVJrcPhmD"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 37,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 37
+                    }
+                  ],
+                  "prompt_token_count": 428,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 428
+                    }
+                  ],
+                  "thoughts_token_count": 190,
+                  "total_token_count": 655,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-2.5-flash"
+              },
+              {
+                "author": "diagnostics_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-849abc0f-3d79-44cb-a9d2-01a86e494094",
+                        "name": "lookup_telemetry_fault",
+                        "response": {
+                          "vin": "FND9420019",
+                          "fault_code": "E-402",
+                          "component": "Main Hydraulic Proportional Valve",
+                          "part_sku": "F942-HYD-8810",
+                          "severity": "HIGH",
+                          "est_labor_hours": 3.5
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "warranty_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The Fendt 942 VIN FND9420019 with 1450 engine hours has an active warranty with 100% coverage under the AGCO Gold Powertrain & Hydraulics policy tier.\n\nI can confirm the warranty is active, but I cannot help with parts or creating a work order."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 71,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 71
+                    }
+                  ],
+                  "prompt_token_count": 594,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 594
+                    }
+                  ],
+                  "total_token_count": 665,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-2.5-flash"
+              },
+              {
+                "author": "diagnostics_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The Fendt 942 (VIN FND9420019) has a fault code E-402, indicating a failure in the Main Hydraulic Proportional Valve. The required replacement part SKU is F942-HYD-8810, and the estimated labor for this repair is 3.5 hours."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 73,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 73
+                    }
+                  ],
+                  "prompt_token_count": 697,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 697
+                    }
+                  ],
+                  "total_token_count": 770,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-2.5-flash"
+              },
+              {
+                "author": "supply_chain_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-a9eb19d0-c89e-47f4-bf93-190dfdb6101c",
+                        "args": {
+                          "part_sku": "F942-HYD-8810",
+                          "region": "India"
+                        },
+                        "name": "check_sap_parts_inventory"
+                      },
+                      "thought_signature": "AY89a19QEbdv1btp9evjgL0o4n_onyOMpGbQpM0r4B4fXN3-_WHTAbg5WrFhYUeSNGSiUEKuK4LlDQhGrEtUVjV8oVIzuPh7YCaqgLHsTB9bnL6GJeuLGV3vp8mmFJfVD6GiYdU1BWSIghd9uAb_NZY0h3toG2gopEoI9iU3EpU9ttx5-I85bnmrC3qe9B_hBXg3m_cICRmnbkuP0g0KHsQcAq6BUHZIxX3oyKxmhEs8IvK9CmKsH3JtplCLOVVJBT4YKEjVPmLt8qTmUv1KZGvH7q4m0TZwQF7ihQDndlPpgRiA7KN1p67uAOafPz-xjq76DalnnwWuJqIWvj2-vYmRAnHuMIgd8--YAOWtD9HNsmzP9xRQXE-NYHZHLrB6W5HVnEQDAqGKANaHL5PnUM1Yyz1xiWufhNAatjSsmps84ogIsR-SlP6Dx1Au91cBYZW8Lpyc3BuriuQKwOL-hVkf1Qlatr5e4AoQGXXMfMvXeJmLUmvwFA54OWjBRBd6NTk17Ya3FwMpkjgvkRl67vpjM9eO8xi1zWqzyFcuptp8k-yJbqsBBS4k02D2IDhdgOA7_ihGsweX7YqexVR8cahPIfz6W9jC04PF-JON8z7mo4-npIJIdIXPV4gKl6TXhudRpuvn22NeIhrvNeiWni65b-oZ0lMiXUKTvs6FEKt9cfPUV2Wd_OEnn0LtSxDSmtovdVIUQ6QJkIT5hVk13ao9zXEPJT8HVhPzyVXHD4GBw7x-YyRXwkMVtRWX5PFQS0ax2AARdpdz1ielrsdTiqZsTRXKHEoLlJuAh-fRvL5VeGajyI50ihOvNoB8E0iliMJ_1AqBjvGCWMvmyiIMtA20yJywKbgujNIGTeZ3ObtJnSHNgk-pQsvLNceBBLPD_w6aSqe77cSLvOn7AH34CjmXPwq6MWE8XD8UjcZ-8wTVoa9H4o2Jk-snteH6nENDE3c9SBEk_8pSOi-ZT_JbS4YHQXyVHrg9C7VEmI4AlaxSX32vHykPk4wCBZmW-87T_hecoST5y15-bZ7JDXqt6G_P1Amyxmx47SD-bruvsR6aEokJhRFQhcj-N_1Xw7FF5fs1d_B-FfgFI51Z-gOzfw=="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 35,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 35
+                    }
+                  ],
+                  "prompt_token_count": 1546,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 1546
+                    }
+                  ],
+                  "thoughts_token_count": 182,
+                  "total_token_count": 1763,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-2.5-flash"
+              },
+              {
+                "author": "supply_chain_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-a9eb19d0-c89e-47f4-bf93-190dfdb6101c",
+                        "name": "check_sap_parts_inventory",
+                        "response": {
+                          "warehouse": "Pune-Chakan Hub",
+                          "in_stock": 4,
+                          "unit_price_usd": 1420.0,
+                          "dispatch_eta_hours": 6
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "supply_chain_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The Main"
+                    },
+                    {
+                      "text": " Hydraulic Proportional Valve (SKU F942-HYD-8810) is available at the Pune-Chakan Hub. There are 4 units in stock, each priced at $1420 USD, with an estimated dispatch ETA of 6 hours.\n\nI cannot create a work order through this system. Please use the appropriate internal tool for work order creation."
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 82,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 82
+                    }
+                  ],
+                  "prompt_token_count": 1781,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 1781
+                    }
+                  ],
+                  "total_token_count": 1863,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-2.5-flash"
+              },
+              {
+                "author": "dispatch_writer_agent",
+                "usage_metadata": {
+                  "candidates_token_count": 266,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 266
+                    }
+                  ],
+                  "prompt_token_count": 2302,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 2302
+                    }
+                  ],
+                  "thoughts_token_count": 212,
+                  "total_token_count": 2780,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-2.5-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796269780.900701
+        }
+      ],
+      "session_input": {
+        "app_name": "agco_agent",
+        "user_id": "user",
+        "state": {
+          "last_part_sku": "",
+          "diagnostic_summary": "",
+          "warranty_summary": "",
+          "parts_summary": ""
+        }
+      },
+      "creation_timestamp": 1796269831.0848856
+    }
+  ],
+  "creation_timestamp": 1796268771.084662
+}

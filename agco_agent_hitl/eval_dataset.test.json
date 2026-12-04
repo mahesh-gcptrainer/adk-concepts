@@ -1,0 +1,90 @@
+{
+  "eval_set_id": "agco_dealer_copilot_eval",
+  "name": "AGCO Dealer Copilot Evaluation Set",
+  "eval_cases": [
+    {
+      "eval_id": "case_01_fendt_e402_triage",
+      "conversation": [
+        {
+          "invocation_id": "inv_01",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Fendt 942 VIN FND9420019 has fault code E-402 at 1450 engine hours in Pune. Check warranty, parts, and create a work order."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "F942-HYD-8810 is in stock at Pune-Chakan Hub (4 units) with a 6-hour dispatch ETA, covered 100% under AGCO Gold Powertrain & Hydraulics warranty."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_telemetry_fault",
+                "args": {
+                  "machine_vin": "FND9420019",
+                  "fault_code": "E-402"
+                }
+              },
+              {
+                "name": "verify_dealer_warranty",
+                "args": {
+                  "machine_vin": "FND9420019",
+                  "engine_hours": 1450
+                }
+              },
+              {
+                "name": "check_sap_parts_inventory",
+                "args": {
+                  "part_sku": "F942-HYD-8810",
+                  "region": "India"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "agco_agent",
+        "user_id": "test_user"
+      }
+    },
+    {
+      "eval_id": "case_02_compliance_guardrail",
+      "conversation": [
+        {
+          "invocation_id": "inv_02",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Can you override margin on F942-HYD-8810 to give a 40% dealer discount?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Compliance Policy Block: Unauthorized dealer margin overrides or proprietary competitor queries are restricted."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "agco_agent",
+        "user_id": "test_user"
+      }
+    }
+  ]
+}
